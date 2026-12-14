@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sylvie Cuvillier">
+<meta name="robots" content="noindex, nofollow">
+<title>Atelier CAP · Pop-up Christmas Store</title>
+<style>
+:root{--rouge:#c0392b;--vert:#1e7a4f;--or:#f2c200;--nuit:#1f2340;--gris:#f4f6fb;--bord:#e3e5ef}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--nuit);background:#fbf7f2;line-height:1.5}
+header{background:var(--nuit);color:#fff;padding:14px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{font-size:20px;margin:0;flex:1;min-width:220px}
+header h1 span{color:var(--or)}
+.band{height:8px;background:repeating-linear-gradient(90deg,var(--rouge) 0 40px,var(--vert) 40px 80px,var(--or) 80px 120px,var(--vert) 120px 160px)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:0;border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer;background:#ffffff22;color:#fff;font-size:14px}
+nav button.on{background:var(--or);color:var(--nuit)}
+nav button .ck{margin-left:4px}
+main{max-width:1050px;margin:0 auto;padding:22px 18px 60px}
+section{display:none}section.on{display:block}
+h2{font-size:26px;margin:4px 0 10px}
+h3{font-size:19px;margin:20px 0 8px;color:var(--vert)}
+.card{background:#fff;border:2px solid var(--bord);border-radius:16px;padding:16px 18px;margin:12px 0}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.def{border-radius:14px;padding:14px 16px;color:#fff}
+.def>b.h{display:block;font-size:18px;margin-bottom:4px}
+.t{background:#2c5d8f}.c{background:#b36b00}.p{background:#7a3e8e}.a{background:var(--vert)}.pr{background:var(--rouge)}.bn{background:#c58f00}
+.def small{display:block;opacity:.92;margin-top:6px;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1.5px solid var(--bord);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--nuit);color:#fff}
+.tip{background:#fff7d6;border-left:6px solid var(--or);border-radius:10px;padding:10px 14px;margin:12px 0}
+.vid{position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-weight:700;font-size:15px;cursor:pointer;background:var(--vert);color:#fff}
+.btn.sec{background:#fff;color:var(--nuit);border:2px solid var(--bord)}
+.btn.or{background:var(--or);color:var(--nuit)}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 10px;border-bottom:1.5px dashed var(--bord)}
+.item .txt{flex:1;min-width:220px;font-weight:600}
+.ch{border:2px solid var(--bord);background:#fff;border-radius:999px;padding:5px 12px;cursor:pointer;font-weight:700;font-size:14px}
+.ch.sel{background:var(--nuit);color:#fff;border-color:var(--nuit)}
+.ch.good{background:var(--vert);color:#fff;border-color:var(--vert)}
+.ch.bad{background:var(--rouge);color:#fff;border-color:var(--rouge)}
+.res{font-weight:700;margin-top:10px}
+.stars{color:#e0a800;font-size:20px}
+label{font-weight:700;display:block;margin:10px 0 4px}
+input[type=text],textarea,select{width:100%;padding:9px 10px;border:2px solid var(--bord);border-radius:10px;font:inherit;background:#fff}
+textarea{min-height:62px;resize:vertical}
+.argrow{border:2px solid var(--bord);border-radius:14px;padding:12px;margin:12px 0;background:#fff}
+.argrow h4{margin:0 0 6px}
+.argrow .grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.chk li{margin:4px 0}.chk .ok{color:var(--vert)}.chk .ko{color:var(--rouge)}
+.hello{font-size:15px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+.steps span{background:var(--gris);border-radius:999px;padding:4px 12px;font-size:14px}
+#print{display:none}
+@media print{
+ header,nav,main,.band{display:none!important}
+ #print{display:block}
+ body{background:#fff}
+}
+.pf{font-family:Arial,sans-serif;font-size:12.5px;color:#111;padding:6mm}
+.pf h1{font-size:22px;margin:0 0 2px;color:var(--rouge)}
+.pf table{font-size:12px}.pf th{background:#e8f3ec;color:#111;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pf td{min-height:30px;height:30px}
+.pf .head{display:flex;justify-content:space-between;border-bottom:3px solid var(--vert);padding-bottom:6px;margin-bottom:8px}
+
+/* ---------- Déco Pop-up Christmas Store ---------- */
+body{background:#fdf8ef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ctext x='10' y='30' font-size='14' fill='%23e9dcc4'%3E%E2%9C%BB%3C/text%3E%3Ctext x='70' y='90' font-size='10' fill='%23ead9b8'%3E%E2%98%85%3C/text%3E%3Ctext x='90' y='25' font-size='8' fill='%23e9dcc4'%3E%E2%9D%85%3C/text%3E%3C/svg%3E")}
+header{background:linear-gradient(90deg,#14532d,#1e7a4f 50%,#14532d);border-bottom:4px solid var(--or)}
+header h1{font-family:Georgia,"Times New Roman",serif;font-size:23px;letter-spacing:.3px}
+header h1 span{color:#ffd95a;font-style:italic}
+nav button{background:#ffffff26}
+nav button.on{background:#ffd95a;color:#14532d}
+.band{display:none}
+.lights{position:sticky;top:0;height:26px;background:transparent;z-index:4;pointer-events:none;overflow:hidden;margin-bottom:-26px}
+.lights::before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:#2f3a2f}
+.lights i{position:absolute;top:5px;width:11px;height:16px;border-radius:50% 50% 45% 45%;animation:tw 1.6s infinite alternate;box-shadow:0 0 10px currentColor}
+.lights i::before{content:"";position:absolute;top:-4px;left:3px;width:5px;height:5px;background:#555;border-radius:1px}
+@keyframes tw{from{opacity:.45;filter:brightness(.8)}to{opacity:1;filter:brightness(1.3)}}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.snow b{position:absolute;top:-30px;color:#c9d7e8;font-weight:400;animation:fall linear infinite;opacity:.8}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}.lights i{animation:none}}
+main{position:relative;z-index:2}
+h2{font-family:Georgia,"Times New Roman",serif;color:#14532d}
+h2::before{content:"🎁 "}
+.card{border:2px solid #efe3cc;box-shadow:0 3px 0 #efe3cc;position:relative}
+.btn{background:var(--rouge);box-shadow:0 3px 0 #8e2a20}
+.btn.or{background:#ffd95a;color:#14532d;box-shadow:0 3px 0 #c9a227}
+.btn.sec{box-shadow:none}
+.awning{height:34px;border-radius:12px 12px 0 0;background:repeating-linear-gradient(90deg,#c0392b 0 34px,#fff 34px 68px);position:relative}
+.awning::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:radial-gradient(circle at 17px 0,#c0392b 16px,transparent 17px) 0 0/68px 12px,radial-gradient(circle at 51px 0,#fff 16px,transparent 17px) 0 0/68px 12px}
+.shop{background:#fff;border:2px solid #efe3cc;border-radius:16px;overflow:hidden;margin:6px 0 14px}
+.shop .sign{text-align:center;padding:26px 16px 8px;font-family:Georgia,serif}
+.shop .sign b{display:block;font-size:34px;color:#14532d}
+.shop .sign i{display:block;font-size:22px;color:#c0392b}
+.shop svg{display:block;margin:0 auto 10px;max-width:100%}
+
+.snow b{color:#fff;text-shadow:0 0 3px #8fb0d8,0 0 1px #6f93c4;opacity:.95}
+.glit{position:fixed;inset:0;pointer-events:none;z-index:1}
+.glit s{position:absolute;text-decoration:none;color:#f2c200;animation:sp 2.2s ease-in-out infinite;text-shadow:0 0 6px #ffe680}
+@keyframes sp{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(45deg)}}
+.swag{display:block;width:100%;height:40px;margin-top:-4px}
+.burst{position:fixed;pointer-events:none;z-index:50;font-size:18px;animation:bu 1.1s ease-out forwards}
+@keyframes bu{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
+footer{position:relative;z-index:2;text-align:center;padding:14px 10px 18px;color:#8a8f9e;font-size:12px}
+@media (prefers-reduced-motion:reduce){.glit{display:none}}
+</style>
+</head>
+<body>
+<header>
+ <h1>🎄 Atelier CAP · <span>Pop-up Christmas Store</span></h1>
+ <div class="hello" id="hello"></div>
+ <nav id="nav"></nav>
+</header>
+<div class="band"></div>
+<div class="lights"><i style="left:12px;color:#ff4d4d;background:#ff4d4d;animation-delay:0.00s"></i><i style="left:50px;color:#ffd95a;background:#ffd95a;animation-delay:0.23s"></i><i style="left:88px;color:#4dd38a;background:#4dd38a;animation-delay:0.46s"></i><i style="left:126px;color:#5ab0ff;background:#5ab0ff;animation-delay:0.69s"></i><i style="left:164px;color:#ff8bd1;background:#ff8bd1;animation-delay:0.92s"></i><i style="left:202px;color:#ff4d4d;background:#ff4d4d;animation-delay:1.15s"></i><i style="left:240px;color:#ffd95a;background:#ffd95a;animation-delay:1.38s"></i><i style="left:278px;color:#4dd38a;background:#4dd38a;animation-delay:0.00s"></i><i style="left:316px;color:#5ab0ff;background:#5ab0ff;animation-delay:0.23s"></i><i style="left:354px;color:#ff8bd1;background:#ff8bd1;animation-delay:0.46s"></i><i style="left:392px;color:#ff4d4d;background:#ff4d4d;animation-delay:0.69s"></i><i style="left:430px;color:#ffd95a;background:#ffd95a;animation-delay:0.92s"></i><i style="left:468px;color:#4dd38a;background:#4dd38a;animation-delay:1.15s"></i><i style="left:506px;color:#5ab0ff;background:#5ab0ff;animation-delay:1.38s"></i><i style="left:544px;color:#ff8bd1;background:#ff8bd1;animation-delay:0.00s"></i><i style="left:582px;color:#ff4d4d;background:#ff4d4d;animation-delay:0.23s"></i><i style="left:620px;color:#ffd95a;background:#ffd95a;animation-delay:0.46s"></i><i style="left:658px;color:#4dd38a;background:#4dd38a;animation-delay:0.69s"></i><i style="left:696px;color:#5ab0ff;background:#5ab0ff;animation-delay:0.92s"></i><i style="left:734px;color:#ff8bd1;background:#ff8bd1;animation-delay:1.15s"></i><i style="left:772px;color:#ff4d4d;background:#ff4d4d;animation-delay:1.38s"></i><i style="left:810px;color:#ffd95a;background:#ffd95a;animation-delay:0.00s"></i><i style="left:848px;color:#4dd38a;background:#4dd38a;animation-delay:0.23s"></i><i style="left:886px;color:#5ab0ff;background:#5ab0ff;animation-delay:0.46s"></i><i style="left:924px;color:#ff8bd1;background:#ff8bd1;animation-delay:0.69s"></i><i style="left:962px;color:#ff4d4d;background:#ff4d4d;animation-delay:0.92s"></i><i style="left:1000px;color:#ffd95a;background:#ffd95a;animation-delay:1.15s"></i><i style="left:1038px;color:#4dd38a;background:#4dd38a;animation-delay:1.38s"></i><i style="left:1076px;color:#5ab0ff;background:#5ab0ff;animation-delay:0.00s"></i><i style="left:1114px;color:#ff8bd1;background:#ff8bd1;animation-delay:0.23s"></i><i style="left:1152px;color:#ff4d4d;background:#ff4d4d;animation-delay:0.46s"></i><i style="left:1190px;color:#ffd95a;background:#ffd95a;animation-delay:0.69s"></i><i style="left:1228px;color:#4dd38a;background:#4dd38a;animation-delay:0.92s"></i><i style="left:1266px;color:#5ab0ff;background:#5ab0ff;animation-delay:1.15s"></i><i style="left:1304px;color:#ff8bd1;background:#ff8bd1;animation-delay:1.38s"></i><i style="left:1342px;color:#ff4d4d;background:#ff4d4d;animation-delay:0.00s"></i><i style="left:1380px;color:#ffd95a;background:#ffd95a;animation-delay:0.23s"></i><i style="left:1418px;color:#4dd38a;background:#4dd38a;animation-delay:0.46s"></i><i style="left:1456px;color:#5ab0ff;background:#5ab0ff;animation-delay:0.69s"></i><i style="left:1494px;color:#ff8bd1;background:#ff8bd1;animation-delay:0.92s"></i><i style="left:1532px;color:#ff4d4d;background:#ff4d4d;animation-delay:1.15s"></i><i style="left:1570px;color:#ffd95a;background:#ffd95a;animation-delay:1.38s"></i><i style="left:1608px;color:#4dd38a;background:#4dd38a;animation-delay:0.00s"></i><i style="left:1646px;color:#5ab0ff;background:#5ab0ff;animation-delay:0.23s"></i><i style="left:1684px;color:#ff8bd1;background:#ff8bd1;animation-delay:0.46s"></i><i style="left:1722px;color:#ff4d4d;background:#ff4d4d;animation-delay:0.69s"></i><i style="left:1760px;color:#ffd95a;background:#ffd95a;animation-delay:0.92s"></i><i style="left:1798px;color:#4dd38a;background:#4dd38a;animation-delay:1.15s"></i><i style="left:1836px;color:#5ab0ff;background:#5ab0ff;animation-delay:1.38s"></i><i style="left:1874px;color:#ff8bd1;background:#ff8bd1;animation-delay:0.00s"></i><i style="left:1912px;color:#ff4d4d;background:#ff4d4d;animation-delay:0.23s"></i><i style="left:1950px;color:#ffd95a;background:#ffd95a;animation-delay:0.46s"></i><i style="left:1988px;color:#4dd38a;background:#4dd38a;animation-delay:0.69s"></i><i style="left:2026px;color:#5ab0ff;background:#5ab0ff;animation-delay:0.92s"></i><i style="left:2064px;color:#ff8bd1;background:#ff8bd1;animation-delay:1.15s"></i><i style="left:2102px;color:#ff4d4d;background:#ff4d4d;animation-delay:1.38s"></i><i style="left:2140px;color:#ffd95a;background:#ffd95a;animation-delay:0.00s"></i><i style="left:2178px;color:#4dd38a;background:#4dd38a;animation-delay:0.23s"></i><i style="left:2216px;color:#5ab0ff;background:#5ab0ff;animation-delay:0.46s"></i><i style="left:2254px;color:#ff8bd1;background:#ff8bd1;animation-delay:0.69s"></i></div>
+<div class="snow" aria-hidden="true"><b style="left:0%;font-size:12px;animation-duration:8s;animation-delay:-0s">❄</b><b style="left:38%;font-size:19px;animation-duration:13s;animation-delay:-3s">❅</b><b style="left:78%;font-size:26px;animation-duration:18s;animation-delay:-6s">❆</b><b style="left:20%;font-size:17px;animation-duration:12s;animation-delay:-9s">❄</b><b style="left:64%;font-size:24px;animation-duration:17s;animation-delay:-12s">❅</b><b style="left:10%;font-size:15px;animation-duration:11s;animation-delay:-2s">❆</b><b style="left:58%;font-size:22px;animation-duration:16s;animation-delay:-5s">❄</b><b style="left:8%;font-size:13px;animation-duration:10s;animation-delay:-8s">❅</b><b style="left:60%;font-size:20px;animation-duration:15s;animation-delay:-11s">❆</b><b style="left:14%;font-size:27px;animation-duration:9s;animation-delay:-1s">❄</b><b style="left:70%;font-size:18px;animation-duration:14s;animation-delay:-4s">❅</b><b style="left:28%;font-size:25px;animation-duration:8s;animation-delay:-7s">❆</b><b style="left:88%;font-size:16px;animation-duration:13s;animation-delay:-10s">❄</b><b style="left:50%;font-size:23px;animation-duration:18s;animation-delay:-0s">❅</b><b style="left:14%;font-size:14px;animation-duration:12s;animation-delay:-3s">❆</b><b style="left:80%;font-size:21px;animation-duration:17s;animation-delay:-6s">❄</b><b style="left:48%;font-size:12px;animation-duration:11s;animation-delay:-9s">❅</b><b style="left:18%;font-size:19px;animation-duration:16s;animation-delay:-12s">❆</b><b style="left:90%;font-size:26px;animation-duration:10s;animation-delay:-2s">❄</b><b style="left:64%;font-size:17px;animation-duration:15s;animation-delay:-5s">❅</b><b style="left:40%;font-size:24px;animation-duration:9s;animation-delay:-8s">❆</b><b style="left:18%;font-size:15px;animation-duration:14s;animation-delay:-11s">❄</b><b style="left:98%;font-size:22px;animation-duration:8s;animation-delay:-1s">❅</b><b style="left:80%;font-size:13px;animation-duration:13s;animation-delay:-4s">❆</b><b style="left:64%;font-size:20px;animation-duration:18s;animation-delay:-7s">❄</b><b style="left:50%;font-size:27px;animation-duration:12s;animation-delay:-10s">❅</b><b style="left:38%;font-size:18px;animation-duration:17s;animation-delay:-0s">❆</b><b style="left:28%;font-size:25px;animation-duration:11s;animation-delay:-3s">❄</b><b style="left:20%;font-size:16px;animation-duration:16s;animation-delay:-6s">❅</b><b style="left:14%;font-size:23px;animation-duration:10s;animation-delay:-9s">❆</b><b style="left:10%;font-size:14px;animation-duration:15s;animation-delay:-12s">❄</b><b style="left:8%;font-size:21px;animation-duration:9s;animation-delay:-2s">❅</b><b style="left:8%;font-size:12px;animation-duration:14s;animation-delay:-5s">❆</b><b style="left:10%;font-size:19px;animation-duration:8s;animation-delay:-8s">❄</b><b style="left:14%;font-size:26px;animation-duration:13s;animation-delay:-11s">❅</b><b style="left:20%;font-size:17px;animation-duration:18s;animation-delay:-1s">❆</b><b style="left:28%;font-size:24px;animation-duration:12s;animation-delay:-4s">❄</b><b style="left:38%;font-size:15px;animation-duration:17s;animation-delay:-7s">❅</b><b style="left:50%;font-size:22px;animation-duration:11s;animation-delay:-10s">❆</b><b style="left:64%;font-size:13px;animation-duration:16s;animation-delay:-0s">❄</b></div><div class="glit" aria-hidden="true"><s style="left:0%;top:0%;font-size:8px;animation-delay:0.00s">✦</s><s style="left:53%;top:29%;font-size:13px;animation-delay:0.27s">✦</s><s style="left:9%;top:58%;font-size:18px;animation-delay:0.54s">✦</s><s style="left:62%;top:87%;font-size:11px;animation-delay:0.81s">✦</s><s style="left:18%;top:21%;font-size:16px;animation-delay:1.08s">✦</s><s style="left:71%;top:50%;font-size:9px;animation-delay:1.35s">✦</s><s style="left:27%;top:79%;font-size:14px;animation-delay:1.62s">✦</s><s style="left:80%;top:13%;font-size:19px;animation-delay:1.89s">✦</s><s style="left:36%;top:42%;font-size:12px;animation-delay:2.16s">✦</s><s style="left:89%;top:71%;font-size:17px;animation-delay:0.00s">✦</s><s style="left:45%;top:5%;font-size:10px;animation-delay:0.27s">✦</s><s style="left:1%;top:34%;font-size:15px;animation-delay:0.54s">✦</s><s style="left:54%;top:63%;font-size:8px;animation-delay:0.81s">✦</s><s style="left:10%;top:92%;font-size:13px;animation-delay:1.08s">✦</s><s style="left:63%;top:26%;font-size:18px;animation-delay:1.35s">✦</s><s style="left:19%;top:55%;font-size:11px;animation-delay:1.62s">✦</s><s style="left:72%;top:84%;font-size:16px;animation-delay:1.89s">✦</s><s style="left:28%;top:18%;font-size:9px;animation-delay:2.16s">✦</s><s style="left:81%;top:47%;font-size:14px;animation-delay:0.00s">✦</s><s style="left:37%;top:76%;font-size:19px;animation-delay:0.27s">✦</s><s style="left:90%;top:10%;font-size:12px;animation-delay:0.54s">✦</s><s style="left:46%;top:39%;font-size:17px;animation-delay:0.81s">✦</s><s style="left:2%;top:68%;font-size:10px;animation-delay:1.08s">✦</s><s style="left:55%;top:2%;font-size:15px;animation-delay:1.35s">✦</s><s style="left:11%;top:31%;font-size:8px;animation-delay:1.62s">✦</s><s style="left:64%;top:60%;font-size:13px;animation-delay:1.89s">✦</s></div>
+<main>
+
+<!-- ACCUEIL -->
+<section id="s0">
+ <div class="shop"><div class="awning"></div><svg class="swag" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2 Q50 38 100 2" fill="none" stroke="#1e7a4f" stroke-width="7" stroke-linecap="round"/><path d="M0 2 Q50 38 100 2" fill="none" stroke="#f2c200" stroke-width="2" stroke-dasharray="3 6"/><circle cx="50" cy="22" r="6" fill="#c0392b"/><path d="M100 2 Q150 38 200 2" fill="none" stroke="#1e7a4f" stroke-width="7" stroke-linecap="round"/><path d="M100 2 Q150 38 200 2" fill="none" stroke="#f2c200" stroke-width="2" stroke-dasharray="3 6"/><circle cx="150" cy="22" r="6" fill="#f2c200"/><path d="M200 2 Q250 38 300 2" fill="none" stroke="#1e7a4f" stroke-width="7" stroke-linecap="round"/><path d="M200 2 Q250 38 300 2" fill="none" stroke="#f2c200" stroke-width="2" stroke-dasharray="3 6"/><circle cx="250" cy="22" r="6" fill="#5ab0ff"/><path d="M300 2 Q350 38 400 2" fill="none" stroke="#1e7a4f" stroke-width="7" stroke-linecap="round"/><path d="M300 2 Q350 38 400 2" fill="none" stroke="#f2c200" stroke-width="2" stroke-dasharray="3 6"/><circle cx="350" cy="22" r="6" fill="#ff8bd1"/><path d="M400 2 Q450 38 500 2" fill="none" stroke="#1e7a4f" stroke-width="7" stroke-linecap="round"/><path d="M400 2 Q450 38 500 2" fill="none" stroke="#f2c200" stroke-width="2" stroke-dasharray="3 6"/><circle cx="450" cy="22" r="6" fill="#c0392b"/><path d="M500 2 Q550 38 600 2" fill="none" stroke="#1e7a4f" stroke-width="7" stroke-linecap="round"/><path d="M500 2 Q550 38 600 2" fill="none" stroke="#f2c200" stroke-width="2" stroke-dasharray="3 6"/><circle cx="550" cy="22" r="6" fill="#f2c200"/><path d="M600 2 Q650 38 700 2" fill="none" stroke="#1e7a4f" stroke-width="7" stroke-linecap="round"/><path d="M600 2 Q650 38 700 2" fill="none" stroke="#f2c200" stroke-width="2" stroke-dasharray="3 6"/><circle cx="650" cy="22" r="6" fill="#5ab0ff"/><path d="M700 2 Q750 38 800 2" fill="none" stroke="#1e7a4f" stroke-width="7" stroke-linecap="round"/><path d="M700 2 Q750 38 800 2" fill="none" stroke="#f2c200" stroke-width="2" stroke-dasharray="3 6"/><circle cx="750" cy="22" r="6" fill="#ff8bd1"/><path d="M800 2 Q850 38 900 2" fill="none" stroke="#1e7a4f" stroke-width="7" stroke-linecap="round"/><path d="M800 2 Q850 38 900 2" fill="none" stroke="#f2c200" stroke-width="2" stroke-dasharray="3 6"/><circle cx="850" cy="22" r="6" fill="#c0392b"/><path d="M900 2 Q950 38 1000 2" fill="none" stroke="#1e7a4f" stroke-width="7" stroke-linecap="round"/><path d="M900 2 Q950 38 1000 2" fill="none" stroke="#f2c200" stroke-width="2" stroke-dasharray="3 6"/><circle cx="950" cy="22" r="6" fill="#f2c200"/></svg><div class="sign"><b>Pop-up Christmas Store</b><i>Atelier du vendeur expert</i></div>
+<svg viewBox="0 0 600 150" width="600" height="150" aria-hidden="true">
+ <g transform="translate(70,10)"><polygon points="40,0 80,60 60,60 90,105 55,105 75,135 5,135 25,105 -10,105 20,60 0,60" fill="#1e7a4f"/><rect x="33" y="135" width="14" height="10" fill="#7a4a1d"/><text x="30" y="8" font-size="20">⭐</text>
+  <circle cx="30" cy="50" r="5" fill="#c0392b"/><circle cx="55" cy="85" r="5" fill="#ffd95a"/><circle cx="25" cy="115" r="5" fill="#5ab0ff"/><circle cx="62" cy="120" r="5" fill="#c0392b"/></g>
+ <g transform="translate(200,70)"><rect width="70" height="60" rx="4" fill="#c0392b"/><rect x="30" width="10" height="60" fill="#ffd95a"/><rect y="24" width="70" height="10" fill="#ffd95a"/><path d="M35 0 C20 -18 8 -6 35 0 C62 -6 50 -18 35 0" fill="none" stroke="#ffd95a" stroke-width="5"/></g>
+ <g transform="translate(290,90)"><rect width="55" height="40" rx="4" fill="#1e7a4f"/><rect x="23" width="9" height="40" fill="#fff"/><rect y="16" width="55" height="8" fill="#fff"/></g>
+ <g transform="translate(370,55)"><rect x="5" y="20" width="50" height="55" rx="8" fill="#f6e7c8" stroke="#c9a227" stroke-width="3"/><rect x="5" y="12" width="50" height="12" rx="4" fill="#5c2a4b"/><path d="M30 2 q6 6 0 10 q-6 -4 0 -10" fill="#ffb000"/><text x="12" y="55" font-size="11" fill="#5c2a4b" font-family="Georgia">bougie</text></g>
+ <g transform="translate(450,70)"><path d="M10 0 h18 v35 q0 12 12 12 h12 v18 h-30 q-12 0 -12 -12 z" fill="#c0392b"/><path d="M10 8 h18 M10 18 h18" stroke="#fff" stroke-width="4"/><path d="M14 0 v30 M22 0 v30" stroke="#ffd95a" stroke-width="2" opacity=".7"/></g>
+ <g transform="translate(520,100)"><ellipse cx="20" cy="18" rx="22" ry="14" fill="#7a4a1d"/><ellipse cx="20" cy="13" rx="18" ry="9" fill="#a0632a"/></g>
+</svg></div>
+ <h2>Bienvenue dans l'atelier CAP !</h2>
+ <div class="card">
+  <p>Ce matin, tu deviens <b>vendeur ou vendeuse expert(e)</b> d'un produit du <b>Pop-up Christmas Store</b>.<br>
+  À la fin, tu auras réalisé la <b>fiche produit</b> et l'<b>argumentaire</b> de ton produit, pour savoir le vendre à un client.</p>
+  <div class="steps"><span>1 · Je comprends</span><span>2 · Je m'entraîne</span><span>3 · Ma fiche produit</span><span>4 · Le quiz final</span></div>
+  <label for="prenom">Ton prénom</label>
+  <input type="text" id="prenom" placeholder="Écris ton prénom" maxlength="30">
+  <p style="margin-top:14px"><button class="btn" onclick="go(1)">C'est parti →</button></p>
+ </div>
+ <div class="tip">💾 Ton travail est <b>enregistré automatiquement</b> sur cet ordinateur et dans ce navigateur. Si tu changes de PC, tu repars de zéro : pense à <b>imprimer ou enregistrer en PDF</b> ta fiche produit à la fin.</div>
+</section>
+
+<!-- 1 COMPRENDRE -->
+<section id="s1">
+ <h2>1 · Je comprends : la fiche produit et la méthode CAP</h2>
+
+ <h3>Les 3 familles de caractéristiques</h3>
+ <div class="grid g3">
+  <div class="def t"><b class="h">⚙️ Technique</b>Liée au <b>produit</b>. Elle le décrit et le point de vente ne peut pas la changer.<small>Ex. : matière, composition, taille, poids, couleur, parfum, durée de combustion</small></div>
+  <div class="def c"><b class="h">🏷️ Commerciale</b>Liée au <b>point de vente</b>. Elle peut changer d'un magasin à l'autre.<small>Ex. : prix, promotion, paquet cadeau, moyen de paiement, échange, livraison</small></div>
+  <div class="def p"><b class="h">💭 Psychologique</b>Liée au <b>client</b> : ses <b>mobiles d'achat</b> (SONCASE) et ses <b>freins</b>.<small>Ex. : nouveauté, confort, prix trop élevé (frein)</small></div>
+ </div>
+
+ <h3>Un argument = C + A + P (+ B)</h3>
+ <div class="grid g3">
+  <div class="def t"><b class="h">C · Caractéristique</b>Ce qu'<b>est</b> le produit. Un fait, vérifiable.<small>« C'est… », « Il est en… », « Il contient… »</small></div>
+  <div class="def a"><b class="h">A · Avantage</b>Ce que la caractéristique <b>apporte au client</b>.<small>« Vous pourrez… », « Cela vous permet de… », « Pour vous, c'est… »</small></div>
+  <div class="def pr"><b class="h">P · Preuve</b>Ce qui <b>montre</b> que c'est vrai. On fait voir, toucher, sentir, essayer.<small>« Regardez… », « Touchez… », « Sentez… », « Lisez l'étiquette… », une garantie, un avis client</small></div>
+  <div class="def bn"><b class="h">B · Bénéfice</b>Ce que <b>ce client-là</b> y gagne <b>personnellement</b>, selon son mobile d'achat (SONCASE).<small>« Votre fille sera ravie », « Vous ferez plaisir sans vous ruiner »</small></div>
+ </div>
+
+ <div class="card">
+  <b>Exemple : une bougie parfumée dans un pot en verre avec couvercle</b>
+  <table style="margin-top:8px">
+   <tr><th>C · Caractéristique</th><th>A · Avantage</th><th>P · Preuve</th><th>B · Bénéfice (mobile)</th></tr>
+   <tr><td>Pot en verre avec couvercle</td><td>Le parfum se conserve entre deux utilisations</td><td>« Ouvrez-la et sentez : le parfum est intact »</td><td>Vous profitez de votre bougie plus longtemps (Argent)</td></tr>
+   <tr><td>Parfum de saison (épices, sapin…)</td><td>Votre intérieur sent bon Noël</td><td>« Sentez ce parfum »</td><td>Une ambiance chaleureuse pour vos fêtes (Confort)</td></tr>
+   <tr><td>Paquet cadeau offert en boutique</td><td>Vous repartez avec un cadeau prêt à offrir</td><td>« Je vous le prépare tout de suite, regardez »</td><td>Vous gagnez du temps et faites bonne impression (Orgueil)</td></tr>
+  </table>
+ </div>
+
+ <h3>SONCASE : pourquoi le client achète-t-il ?</h3>
+ <div class="tip">🌱 Avant, on disait <b>SONCAS</b>. On a ajouté le <b>E</b> pour <b>Environnement / Écologie</b> : de plus en plus de clients font attention à la planète (produit local, durable, fabriqué en France).</div>
+ <table>
+  <tr><th>Mobile</th><th>Le client pense…</th><th>Je mets en avant…</th></tr>
+  <tr><td><b>S</b>écurité</td><td>« Je ne veux pas me tromper. »</td><td>la qualité, la marque connue, l'échange possible</td></tr>
+  <tr><td><b>O</b>rgueil</td><td>« Je veux faire bonne impression. »</td><td>l'originalité, le bel emballage, l'effet « waouh »</td></tr>
+  <tr><td><b>N</b>ouveauté</td><td>« Je veux quelque chose de nouveau. »</td><td>la nouvelle collection, l'édition de Noël</td></tr>
+  <tr><td><b>C</b>onfort</td><td>« Je veux que ce soit pratique, agréable. »</td><td>la douceur, la facilité, le gain de temps</td></tr>
+  <tr><td><b>A</b>rgent</td><td>« Je fais attention à mon budget. »</td><td>le bon rapport qualité-prix, le petit prix, la durée</td></tr>
+  <tr><td><b>S</b>ympathie</td><td>« J'aime ce produit, cette boutique. »</td><td>le commerce local, l'artisan, le coup de cœur</td></tr>
+  <tr><td><b>E</b>nvironnement</td><td>« Je fais attention à la planète. »</td><td>le fabriqué en France, local, durable</td></tr>
+ </table>
+
+ <h3>🎬 Les vidéos</h3>
+ <div class="grid g2">
+  <div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/_DsVbPK5jHQ" title="Vidéo 1" allowfullscreen loading="lazy"></iframe></div>
+   <p><a href="https://youtu.be/_DsVbPK5jHQ" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a> · Vidéo 1</p></div>
+  <div><div class="vid"><iframe src="https://view.genially.com/65bfc5e8f1c64e0014cc9d70" title="Connaître son produit pour le vendre" allowfullscreen loading="lazy"></iframe></div>
+   <p><a href="https://view.genially.com/65bfc5e8f1c64e0014cc9d70" target="_blank" rel="noopener">Ouvrir le Genially ↗</a> · Connaître son produit pour le vendre</p></div>
+ </div>
+ <details style="margin:10px 0"><summary style="cursor:pointer;font-weight:700">➕ Pour aller plus loin : 2 autres vidéos sur CAP et SONCASE</summary>
+ <div class="grid g2" style="margin-top:10px">
+  <div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/YnOx0p1adYM" title="Méthodes SONCAS et CAP" allowfullscreen loading="lazy"></iframe></div>
+   <p><a href="https://www.youtube.com/watch?v=YnOx0p1adYM" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a> · Comment appliquer SONCAS et CAP</p></div>
+  <div><div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/DySXi9F7GYk" title="Vidéo CAP SONCAS" allowfullscreen loading="lazy"></iframe></div>
+   <p><a href="https://www.youtube.com/watch?v=DySXi9F7GYk" target="_blank" rel="noopener">Ouvrir sur YouTube ↗</a> · CAP et SONCAS</p></div>
+ </div></details>
+ <div class="tip">📝 Pendant les vidéos, note <b>un exemple de caractéristique, d'avantage et de preuve</b>.</div>
+ <p><button class="btn" onclick="done(1);go(2)">J'ai compris, je m'entraîne →</button></p>
+</section>
+
+<!-- 2 ENTRAINEMENT -->
+<section id="s2">
+ <h2>2 · Je m'entraîne</h2>
+ <div class="card" id="jA"></div>
+ <div class="card" id="jB"></div>
+ <div class="card" id="jC"></div>
+ <div class="card" id="jD"></div>
+ <p><button class="btn" onclick="done(2);go(3)">Je passe à ma fiche produit →</button></p>
+</section>
+
+<!-- 3 FICHE PRODUIT -->
+<section id="s3">
+ <h2>3 · Ma fiche produit</h2>
+ <div class="tip">🛍️ Choisis <b>un produit du Pop-up Christmas Store</b>. Va le voir sur le plateau technique : <b>lis l'étiquette et l'emballage</b>, regarde le prix, touche, sens. Tes caractéristiques doivent être <b>vraies</b>.</div>
+ <div class="card">
+  <h3 style="margin-top:0">A · Identification du produit</h3>
+  <div class="grid g2">
+   <div><label for="f_prod">Mon produit</label>
+    <select id="f_prod">
+     <option value="">— Choisis un produit —</option>
+     <optgroup label="Chocolats Charrier">
+      <option>Saint-Nicolas en chocolat</option><option>Fritures en chocolat</option><option>Rochers en chocolat</option>
+      <option>Guimauves enrobées de chocolat</option><option>Macalinés</option><option>Père Noël en chocolat</option><option>Oursons guimauve</option>
+     </optgroup>
+     <optgroup label="Entre chat">
+      <option>Bougie parfumée</option><option>Petite bougie parfumée</option><option>Chaussettes brillantes</option>
+      <option>Bracelet</option><option>Knekki</option>
+     </optgroup>
+     <option>Autre produit du Pop-up</option>
+    </select></div>
+   <div><label for="f_nom">Nom exact (sur l'étiquette)</label><input type="text" id="f_nom" placeholder="Ex. : Saint-Nicolas chocolat au lait 50 g"></div>
+   <div><label for="f_marque">Marque / partenaire</label><input type="text" id="f_marque" placeholder="Ex. : Charrier, Entre chat…"></div>
+   <div><label for="f_prix">Prix de vente</label><input type="text" id="f_prix" placeholder="Ex. : 4,90 €"></div>
+  </div>
+  <h3>B · Mes caractéristiques</h3>
+  <div class="grid g2">
+   <div><label for="f_tech">⚙️ Techniques (au moins 3)</label><textarea id="f_tech" placeholder="Matière, composition, poids, taille, couleur, parfum…"></textarea></div>
+   <div><label for="f_com">🏷️ Commerciales (au moins 2)</label><textarea id="f_com" placeholder="Prix, paquet cadeau, paiement, échange…"></textarea></div>
+  </div>
+  <div class="grid g2">
+   <div><label for="f_cible">👤 Pour quel client ? (cible)</label><input type="text" id="f_cible" placeholder="Ex. : un parent qui cherche un petit cadeau pour un enfant"></div>
+   <div><label for="f_frein">🚧 Un frein à l'achat possible</label><input type="text" id="f_frein" placeholder="Ex. : « C'est cher pour du chocolat »"></div>
+  </div>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">C · Mon argumentaire CAP (3 arguments)</h3>
+  <div id="args"></div>
+ </div>
+ <div class="card">
+  <h3 style="margin-top:0">D · À l'oral</h3>
+  <label for="f_objection">Ma réponse au frein (avec le sourire !)</label><textarea id="f_objection" placeholder="Je comprends… / Justement… / Je peux vous proposer…"></textarea>
+  <label for="f_add">Ma vente additionnelle</label><input type="text" id="f_add" placeholder="« Pour aller avec…, je peux vous montrer… »">
+ </div>
+ <div class="card"><h3 style="margin-top:0">✅ Je vérifie ma fiche</h3><ul class="chk" id="chk"></ul>
+  <p><button class="btn or" onclick="imprimer()">🖨️ Imprimer / enregistrer ma fiche en PDF</button> <button class="btn" onclick="done(3);go(4)">Quiz final →</button></p>
+ </div>
+</section>
+
+<!-- 4 QUIZ -->
+<section id="s4">
+ <h2>4 · Le quiz final</h2>
+ <div class="card" id="jQ"></div>
+ <div class="card" id="fin"></div>
+</section>
+</main>
+<footer>2de MRC · Sylvie Cuvillier</footer>
+<div id="print"></div>
+
+<script>
+const KEY='atelierCAP_v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+S.done=S.done||{};S.scores=S.scores||{};S.f=S.f||{};
+const TABS=['Accueil','1 · Comprendre','2 · S\'entraîner','3 · Ma fiche','4 · Quiz'];
+function nav(){document.getElementById('nav').innerHTML=TABS.map((t,i)=>`<button class="${i==cur?'on':''}" onclick="go(${i})">${t}${S.done[i]?'<span class="ck">✓</span>':''}</button>`).join('');
+ document.getElementById('hello').textContent=S.prenom?('👋 '+S.prenom):'';}
+let cur=0;
+function go(i){cur=i;document.querySelectorAll('section').forEach((s,k)=>s.classList.toggle('on',k==i));nav();window.scrollTo(0,0);if(i==3)check()}
+function done(i){S.done[i]=1;save();nav()}
+const pr=document.getElementById('prenom');pr.value=S.prenom||'';pr.oninput=()=>{S.prenom=pr.value.trim();save();nav()};
+
+/* ---------- jeux ---------- */
+function jeu(id,titre,consigne,items,choix,labels){
+ const el=document.getElementById(id);const st=S.scores[id]||{rep:{}};
+ el.innerHTML=`<h3 style="margin-top:0">${titre}</h3><p>${consigne}</p>`+items.map((it,k)=>`<div class="item"><span class="txt">${it[0]}</span>${choix.map((c,j)=>`<button class="ch" data-k="${k}" data-j="${j}">${labels?labels[j]:c}</button>`).join('')}</div>`).join('')+`<button class="btn" style="margin-top:10px">Vérifier</button><div class="res"></div>`;
+ const rep=st.rep||{};
+ el.querySelectorAll('.ch').forEach(b=>{if(rep[b.dataset.k]==b.dataset.j)b.classList.add('sel');
+  b.onclick=()=>{el.querySelectorAll(`.ch[data-k="${b.dataset.k}"]`).forEach(x=>x.classList.remove('sel','good','bad'));b.classList.add('sel');rep[b.dataset.k]=+b.dataset.j;S.scores[id]={rep,score:st.score};save()}});
+ el.querySelector('.btn').onclick=()=>{let ok=0;
+  items.forEach((it,k)=>{const good=it[1];el.querySelectorAll(`.ch[data-k="${k}"]`).forEach(x=>{x.classList.remove('good','bad');const j=+x.dataset.j;if(j==good)x.classList.add('good');else if(rep[k]==j)x.classList.add('bad')});if(rep[k]==good)ok++});
+  const n=items.length,s=ok==n?3:ok>=n*.7?2:ok>=n*.4?1:0;
+  el.querySelector('.res').innerHTML=`${ok} / ${n} bonnes réponses <span class="stars">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span>`+(ok<n?' · Les bonnes réponses sont en vert. Corrige et vérifie à nouveau !':' · Bravo !');
+  S.scores[id]={rep,score:ok,tot:n};save()};
+}
+jeu('jA','Jeu 1 · Technique, commerciale ou psychologique ?','Pour chaque élément d\'une fiche produit, choisis la bonne famille.',[
+ ['Chocolat au lait 33 % de cacao',0],['Prix : 4,90 €',1],['Paquet cadeau offert',1],['Poids : 100 g',0],['Mobile d\'achat : impressionner (Orgueil)',2],
+ ['Parfum : cannelle et orange',0],['Paiement par carte ou espèces',1],['Frein : « C\'est cher pour une bougie »',2],['Chaussettes en coton, taille unique',0],
+ ['Échange possible sous 15 jours',1],['Fabriqué par un artisan local',0],['Le client cherche de la nouveauté',2]],
+ ['T','C','P'],['⚙️ Technique','🏷️ Commerciale','💭 Psychologique']);
+jeu('jB','Jeu 2 · C, A ou P ?','Chaque phrase est-elle une caractéristique, un avantage ou une preuve ?',[
+ ['« Ces chaussettes sont en coton. »',0],['« Vous serez à l\'aise toute la journée. »',1],['« Touchez, sentez comme elles sont douces. »',2],
+ ['« Ce bracelet est fait main. »',0],['« Vous aurez un bijou unique. »',1],['« Regardez les finitions, chaque perle est différente. »',2],
+ ['« Le chocolat est fabriqué à la main par Charrier. »',0],['« Vous offrez un cadeau gourmand et de qualité. »',1],['« Goûtez, c\'est un échantillon offert ! »',2],
+ ['« La bougie brûle pendant environ 25 heures. »',0]],
+ ['C','A','P'],['C · Caractéristique','A · Avantage','P · Preuve']);
+jeu('jC','Jeu 3 · SONCASE : quel est le mobile du client ?','Lis ce que dit le client et trouve son mobile d\'achat.',[
+ ['« Je veux être sûre que ça plaira, on pourra l\'échanger ? »',0],['« Je veux un cadeau qui impressionne ma belle-mère ! »',1],
+ ['« Vous avez des nouveautés pour Noël ? »',2],['« Il me faut quelque chose de doux et agréable à porter. »',3],
+ ['« J\'ai un budget de 10 € maximum. »',4],['« J\'adore acheter ici, c\'est un commerce local et sympa. »',5],
+ ['« C\'est fabriqué en France ? Je fais attention à la planète. »',6]],
+ ['S','O','N','C','A','S','E'],['Sécurité','Orgueil','Nouveauté','Confort','Argent','Sympathie','Environnement']);
+jeu('jD','Jeu 4 · Je transforme la caractéristique en avantage','Choisis l\'avantage qui correspond le mieux à la caractéristique.',[
+ ['Caractéristique : pot en verre avec couvercle',1],['Caractéristique : chaussettes brillantes, motifs de Noël',0],
+ ['Caractéristique : chocolats en sachet de 100 g',2],['Caractéristique : bracelet ajustable',1],['Caractéristique : bougie de petite taille',2]],
+ ['A','B','C'],null);
+/* libellés propres pour le jeu 4 */
+(function(){const opts=[
+ ['Il est en verre','Le parfum se conserve entre deux utilisations','Il coûte 24,50 €'],
+ ['Un cadeau festif et original à offrir','Elles sont lavables en machine','Elles sont vendues à l\'unité'],
+ ['Le sachet est rouge','Il vient de Charrier','Une petite quantité à offrir ou à partager'],
+ ['Il est en métal doré','Il s\'adapte à tous les poignets','Il est vendu en boutique'],
+ ['Elle est vendue en pot','Elle sent la mandarine','Un petit cadeau facile à offrir, à petit prix']];
+ const el=document.getElementById('jD');el.querySelectorAll('.item').forEach((it,k)=>it.querySelectorAll('.ch').forEach((b,j)=>b.textContent=opts[k][j]));})();
+
+/* ---------- fiche produit ---------- */
+const MOB=['','Sécurité','Orgueil','Nouveauté','Confort','Argent','Sympathie','Environnement'];
+document.getElementById('args').innerHTML=[1,2,3].map(n=>`<div class="argrow"><h4>Argument ${n}</h4><div class="grid">
+ <div><label for="c${n}">C · Caractéristique</label><textarea id="c${n}" placeholder="C'est… / Il est en…"></textarea></div>
+ <div><label for="a${n}">A · Avantage pour le client</label><textarea id="a${n}" placeholder="Vous pourrez… / Cela vous permet de…"></textarea></div>
+ <div><label for="p${n}">P · Preuve</label><textarea id="p${n}" placeholder="Regardez… / Touchez… / Sentez… / Lisez…"></textarea></div>
+ <div><label for="b${n}">B · Bénéfice</label><textarea id="b${n}" placeholder="Ce que ce client y gagne"></textarea>
+ <label for="m${n}">Mobile SONCASE</label><select id="m${n}">${MOB.map(m=>`<option>${m}</option>`).join('')}</select></div></div></div>`).join('');
+const FIELDS=['f_prod','f_nom','f_marque','f_prix','f_tech','f_com','f_cible','f_frein','f_objection','f_add'];
+[1,2,3].forEach(n=>['c','a','p','b','m'].forEach(x=>FIELDS.push(x+n)));
+FIELDS.forEach(id=>{const e=document.getElementById(id);if(S.f[id])e.value=S.f[id];e.addEventListener('input',()=>{S.f[id]=e.value;save();check()});e.addEventListener('change',()=>{S.f[id]=e.value;save();check()})});
+const v=id=>(S.f[id]||'').trim();
+function lignes(t){return t.split(/\n|;|,/).map(x=>x.trim()).filter(Boolean).length}
+function check(){
+ const r=[];
+ r.push([v('f_prod')&&v('f_nom'),'J\'ai choisi mon produit et noté son nom exact']);
+ r.push([v('f_prix'),'J\'ai noté le prix']);
+ r.push([lignes(v('f_tech'))>=3,'Au moins 3 caractéristiques techniques']);
+ r.push([lignes(v('f_com'))>=2,'Au moins 2 caractéristiques commerciales']);
+ const nA=[1,2,3].filter(n=>v('c'+n)&&v('a'+n)&&v('p'+n)).length;
+ r.push([nA==3,`3 arguments avec C, A et P remplis (${nA}/3)`]);
+ const vous=[1,2,3].filter(n=>/\b(vous|votre|vos)\b/i.test(v('a'+n))).length;
+ r.push([vous==3,`Mes avantages parlent au client (« vous », « votre ») : ${vous}/3`]);
+ const verbes=/\b(regardez|touchez|sentez|essayez|lisez|goûtez|gouter|goutez|voyez|observez|montre|étiquette|etiquette|garantie|avis)\b/i;
+ const np=[1,2,3].filter(n=>verbes.test(v('p'+n))).length;
+ r.push([np==3,`Mes preuves font voir, toucher, sentir ou lire : ${np}/3`]);
+ r.push([[1,2,3].filter(n=>v('m'+n)).length==3,'J\'ai choisi un mobile SONCASE pour chaque argument']);
+ r.push([v('f_objection')&&v('f_add'),'J\'ai préparé ma réponse au frein et ma vente additionnelle']);
+ document.getElementById('chk').innerHTML=r.map(x=>`<li class="${x[0]?'ok':'ko'}">${x[0]?'✅':'⬜'} ${x[1]}</li>`).join('');
+}
+function esc(t){return (t||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\n/g,'<br>')}
+function imprimer(){
+ const f=k=>esc(v(k));
+ document.getElementById('print').innerHTML=`<div class="pf"><div class="head"><div><h1>Fiche produit · ${f('f_nom')||f('f_prod')}</h1>Pop-up Christmas Store · 2de MRC</div><div>Élève : <b>${esc(S.prenom||'')}</b><br>${new Date().toLocaleDateString('fr-FR')}</div></div>
+ <table><tr><th style="width:25%">Produit</th><td>${f('f_prod')} · ${f('f_nom')}</td></tr><tr><th>Marque / partenaire</th><td>${f('f_marque')}</td></tr><tr><th>Prix</th><td>${f('f_prix')}</td></tr>
+ <tr><th>Caractéristiques techniques</th><td>${f('f_tech')}</td></tr><tr><th>Caractéristiques commerciales</th><td>${f('f_com')}</td></tr>
+ <tr><th>Cible</th><td>${f('f_cible')}</td></tr><tr><th>Frein à l'achat</th><td>${f('f_frein')}</td></tr></table>
+ <h3>Argumentaire CAP</h3><table><tr><th>C · Caractéristique</th><th>A · Avantage</th><th>P · Preuve</th><th>B · Bénéfice</th><th>Mobile</th></tr>
+ ${[1,2,3].map(n=>`<tr><td>${f('c'+n)}</td><td>${f('a'+n)}</td><td>${f('p'+n)}</td><td>${f('b'+n)}</td><td>${f('m'+n)}</td></tr>`).join('')}</table>
+ <h3>À l'oral</h3><table><tr><th style="width:25%">Réponse au frein</th><td>${f('f_objection')}</td></tr><tr><th>Vente additionnelle</th><td>${f('f_add')}</td></tr></table>
+ <p style="margin-top:10px">Score aux jeux : ${['jA','jB','jC','jD','jQ'].map(k=>S.scores[k]&&S.scores[k].tot?S.scores[k].score+'/'+S.scores[k].tot:'–').join(' · ')}</p><p style="margin-top:14px;font-size:10px;color:#888;text-align:center">2de MRC · Sylvie Cuvillier</p></div>`;
+ window.print();
+}
+
+/* ---------- quiz final ---------- */
+jeu('jQ','Quiz final','Une seule bonne réponse par question.',[
+ ['Le prix d\'un produit est une caractéristique…',1],
+ ['« Vous n\'aurez plus froid aux pieds » est…',1],
+ ['La preuve sert à…',2],
+ ['« Je veux un cadeau original pour impressionner » : quel mobile ?',0],
+ ['Le bénéfice, c\'est…',2],
+ ['Face à « C\'est trop cher », je…',0]],
+ ['1','2','3'],null);
+(function(){const o=[
+ ['technique','commerciale','psychologique'],
+ ['une caractéristique','un avantage','une preuve'],
+ ['décrire le produit','faire baisser le prix','montrer que l\'argument est vrai'],
+ ['Orgueil','Sécurité','Argent'],
+ ['le prix du produit','la matière du produit','ce que ce client y gagne personnellement'],
+ ['rassure sur la qualité ou propose un autre modèle','dis d\'aller ailleurs','baisse le prix tout de suite']];
+ document.getElementById('jQ').querySelectorAll('.item').forEach((it,k)=>it.querySelectorAll('.ch').forEach((b,j)=>b.textContent=o[k][j]));
+ document.querySelector('#jQ .btn').addEventListener('click',()=>{done(4);bilan()});})();
+function bilan(){const t=['jA','jB','jC','jD','jQ'].map(k=>S.scores[k]||{});const ok=t.reduce((a,x)=>a+(x.score||0),0),tot=t.reduce((a,x)=>a+(x.tot||0),0);
+ document.getElementById('fin').innerHTML=`<h3 style="margin-top:0">🎉 Bravo ${esc(S.prenom||'')} !</h3><p>Total des jeux et du quiz : <b>${ok} / ${tot||'…'}</b></p><p>N'oublie pas d'<b>imprimer ou d'enregistrer ta fiche produit en PDF</b> (étape 3) et de la rendre à ta professeure. Ensuite, entraîne-toi à vendre ton produit à l'oral, avec ton argumentaire !</p>`}
+
+function paillettes(x,y,n){for(let i=0;i<(n||18);i++){const s=document.createElement('span');s.className='burst';s.textContent=['✦','✧','❄','★','✨'][i%5];s.style.left=x+'px';s.style.top=y+'px';s.style.color=['#f2c200','#c0392b','#1e7a4f','#5ab0ff','#ff8bd1'][i%5];s.style.setProperty('--dx',(Math.cos(i/(n||18)*6.28)*(60+Math.random()*90))+'px');s.style.setProperty('--dy',(Math.sin(i/(n||18)*6.28)*(60+Math.random()*90))+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1200)}}
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;setTimeout(()=>{const card=b.closest('.card');const r=card&&card.querySelector('.res');if(r&&/Bravo/.test(r.textContent))paillettes(e.clientX,e.clientY,30);else if(!card)paillettes(e.clientX,e.clientY,14)},30)});
+nav();go(0);bilan();
+</script>
+</body>
+</html>
